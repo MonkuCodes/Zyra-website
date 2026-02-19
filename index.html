@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zyra - IEDC x IEEE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="scanlines"></div>
+    <div class="grid-bg"></div>
+    <div class="vignette"></div>
+
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-image-wrapper">
+                <canvas id="logoCanvas"></canvas> <!-- Added for Binary Particle Effect -->
+                <img src="logo_v4.png" alt="Zyra Logo" class="logo">
+                <img src="logo_v4.png" alt="" class="logo glitch-layer layer-1">
+                <img src="logo_v4.png" alt="" class="logo glitch-layer layer-2">
+            </div>
+            <div class="tagline">INNOVATION MEETS TECHNOLOGY</div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- SVG Pie Menu -->
+        <div class="circle-menu" id="circleMenu">
+            <svg viewBox="0 0 100 100" class="pie-chart">
+                <!-- Slice 1: E-Sports (Top Right) -->
+                <g class="slice-group" id="group-timeline" onclick="selectSlice('timeline')">
+                    <path d="M50 50 L50 2 A48 48 0 0 1 91.57 74 Z" class="slice-path"></path>
+                    <text x="65" y="40" class="slice-text">Timeline</text>
+                </g>
+
+                <!-- Slice 2: Events (Bottom) -->
+                <g class="slice-group" id="group-events" onclick="selectSlice('events')">
+                    <path d="M50 50 L91.57 74 A48 48 0 0 1 8.43 74 Z" class="slice-path"></path>
+                    <text x="50" y="80" class="slice-text" text-anchor="middle">Events</text>
+                </g>
+
+                <!-- Slice 3: Webinar (Top Left) -->
+                <g class="slice-group" id="group-aboutus" onclick="selectSlice('aboutus')">
+                    <path d="M50 50 L8.43 74 A48 48 0 0 1 50 2 Z" class="slice-path"></path>
+                    <text x="35" y="38" class="slice-text" text-anchor="end">
+                        <tspan x="38" dy="0">Event</tspan>
+                        <tspan x="38" dy="6">Overview</tspan>
+                    </text>
+                </g>
+            </svg>
+            </svg>
+            <!-- Outer Ring Layer -->
+            <div class="outer-ring"></div>
+            <button id="play-game-btn" class="central-btn">G</button>
+        </div>
+
+        <!-- Proxy Overlay for Animation -->
+        <div id="morph-overlay" class="morph-overlay">
+            <span id="morph-text">Category</span>
+        </div>
+
+        <div id="content-display" class="content-display">
+            <div id="content-timeline" class="content-section">
+                <ul>
+                    <li>E-Football</li>
+                    <li>BGMI / FreeFire</li>
+                    <li>Mini Militia</li>
+                </ul>
+            </div>
+
+            <div id="content-events" class="content-section">
+                <ul>
+                    <li>Agentic AI Works</li>
+                    <li>Prototyping</li>
+                </ul>
+            </div>
+
+            <div id="content-aboutus" class="content-section scroll-content">
+                <div class="event-header">
+                    <h1>EVENT OVERVIEW</h1>
+                    <h2>ZYRA — Innovation Meets Technology</h2>
+                    <p>ZYRA is a premier technical fest hosted at Baselios Mathews II College of Engineering,
+                        Sasthamcotta, organized by IEDC BMCE and IEEE SB BMCE.</p>
+                    <p>Designed as a multi-format innovation experience, ZYRA brings together learning, competition, and
+                        execution into one unified platform. It creates a focused environment where technology,
+                        creativity, and collaboration intersect.</p>
+                </div>
+
+                <div class="section-block">
+                    <h3>ORGANIZED BY</h3>
+                    <div class="organizer-grid">
+                        <div class="organizer-card">
+                            <h4>IEDC BMCE</h4>
+                            <p>The Innovation and Entrepreneurship Development Centre at BMCE, committed to fostering
+                                innovation culture and entrepreneurial thinking within the campus ecosystem.</p>
+                        </div>
+                        <div class="organizer-card">
+                            <h4>IEEE SB BMCE</h4>
+                            <p>The official IEEE Student Branch at BMCE, advancing technology, research exposure, and
+                                professional excellence through structured technical initiatives.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <h3>EVENT HIGHLIGHTS</h3>
+                    <div class="highlights-grid">
+                        <div class="highlight-item">
+                            <h4>Webinars</h4>
+                            <p>Expert-led sessions exploring emerging technologies, innovation ecosystems, and
+                                industry-driven insights.</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Workshops</h4>
+                            <p>Hands-on technical experiences designed to build practical skills and deepen domain
+                                expertise.</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>E-Sports Tournaments</h4>
+                            <p>Structured competitive gaming arenas that test strategy, coordination, and
+                                high-performance teamwork.</p>
+                        </div>
+                        <div class="highlight-item">
+                            <h4>Industry Innovation Hackathon</h4>
+                            <p>A challenge-driven build experience where teams develop impactful solutions aligned with
+                                real-world problems.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-block venue-section">
+                    <h3>VENUE</h3>
+                    <p><strong>Baselios Mathews II College of Engineering</strong><br>Sasthamcotta, Kollam, Kerala</p>
+                    <p>A leading engineering institution known for academic excellence and a strong technical community.
+                    </p>
+                    <div class="map-placeholder">
+                        <iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0"
+                            marginwidth="0"
+                            src="https://maps.google.com/maps?q=Baselios+Mathews+II+College+of+Engineering,Sasthamcotta&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                            style="filter: grayscale(100%) invert(92%) contrast(83%); border: 0;">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="section-block contact-section">
+                    <h3>CONTACT</h3>
+                    <ul class="contact-list">
+                        <li>Ivin: <span>+91 XXXXX XXXXX</span></li>
+                        <li>Abhimanyu: <span>+91 XXXXX XXXXX</span></li>
+                        <li>Vaishnavi: <span>+91 XXXXX XXXXX</span></li>
+                        <li>Sreyas: <span>+91 XXXXX XXXXX</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="content-contact" class="content-section">
+                <ul>
+                    <li>Instagram</li>
+                    <li>LinkedIn</li>
+                    <li>Gmail</li>
+                </ul>
+            </div>
+
+            <button id="back-btn" onclick="resetMenu()">← Back</button>
+        </div>
+    </main>
+
+    <canvas id="sparksCanvas"></canvas>
+
+    <!-- Game Overlay -->
+    <div id="game-overlay" class="hidden">
+        <canvas id="gameCanvas"></canvas>
+        <div id="game-ui">
+            <h1 class="glitch-text" data-text="NEON DODGE">NEON DODGE</h1>
+            <p>Score: <span id="score">0</span></p>
+            <p id="game-over-msg" class="hidden">GAME OVER</p>
+            <button id="restart-btn" class="hidden">RETRY</button>
+            <button id="close-game-btn">CLOSE</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>

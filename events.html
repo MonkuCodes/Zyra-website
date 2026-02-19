@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Zyra</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .events-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            z-index: 10;
+        }
+
+        .event-btn {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 20px 40px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 300px;
+            text-align: center;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+        }
+
+        .event-btn:hover {
+            background: var(--neon-green);
+            color: black;
+            box-shadow: 0 0 30px var(--neon-green);
+            transform: scale(1.05);
+        }
+
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: var(--neon-green);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            border: 1px solid var(--neon-green);
+            padding: 10px 20px;
+            background: black;
+            z-index: 100;
+        }
+
+        .back-link:hover {
+            background: var(--neon-green);
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scanlines"></div>
+    <div class="grid-bg"></div>
+    <div class="vignette"></div>
+
+    <!-- Fixed Navigation Header -->
+    <div class="fixed-nav-header">
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn">HOME</a>
+            <button onclick="showEventsMenu()" class="nav-btn">BACK TO EVENTS</button>
+        </div>
+        <h2 id="page-title" class="fixed-page-title">EVENTS</h2>
+    </div>
+
+    <div class="events-container" id="events-menu">
+        <!-- Title is in fixed header now, removing local one or keeping as placeholder -->
+        <!-- Actually, for menu view, title "EVENTS" is good. For sub-views, it should change. -->
+        <button id="btn-webinar" class="event-btn">WEBINAR</button>
+        <button id="btn-workshops" class="event-btn">WORKSHOPS</button>
+        <button id="btn-tournaments" class="event-btn">TOURNAMENTS</button>
+    </div>
+
+    <!-- Webinar Gallery Section -->
+    <div class="gallery-container hidden" id="webinar-gallery">
+        <div class="posters-grid">
+            <div class="poster-card">
+                <img src="assets/webinar_n8n.jpg" alt="n8n Automation" class="poster-img">
+                <div class="poster-info">
+                    <h3>n8n AUTOMATION</h3>
+                    <p>Stop busywork, start automating! 🚀</p>
+                    <p>Why spend hours on repetitive tasks when you can build a workflow to do it for you?</p>
+                    <p>Join us for a deep dive into n8n, the fair-code tool that helps you connect your favorite apps
+                        and automate complex logic without the headache.</p>
+                    <div class="event-details">
+                        <p>📅 Date: 22 Feb 2026</p>
+                        <p>🕗 Time: 8:00 PM</p>
+                        <p>🔹 Mode: Online</p>
+                        <p>🔗 <a href="https://forms.gle/7tpPpYSRrLFvE5Kx6" target="_blank">Register Now</a></p>
+                    </div>
+                    <p class="organizer-text">Presented by ZYRA Technical Fest, organized by IEDC BMCE & IEEE SB BMCE.
+                    </p>
+                </div>
+            </div>
+            <div class="poster-card">
+                <img src="assets/webinar_iot.jpg" alt="IoT" class="poster-img">
+                <div class="poster-info">
+                    <h3>INTELLIGENT SYSTEMS</h3>
+                    <p>Stop guessing, start predicting! 🧠✨</p>
+                    <p>We’re moving beyond basic code into the realm of systems that think, learn, and adapt.</p>
+                    <p>Join us for the Intelligent Systems Webinar to explore how AI and automation are reshaping the
+                        world around us.</p>
+                    <div class="event-details">
+                        <p>📅 Date: 23rd Feb 2026</p>
+                        <p>🕗 Time: 8:00 PM</p>
+                        <p>🔹 Mode: Online</p>
+                        <p>🔗 <a href="https://forms.gle/KSRBGYLXtjmhbsq37" target="_blank">Register Now</a></p>
+                    </div>
+                    <p class="organizer-text">Presented by ZYRA Technical Fest, organized by IEDC BMCE & IEEE SB BMCE.
+                    </p>
+                </div>
+            </div>
+            <div class="poster-card">
+                <img src="assets/webinar_cybersecurity.jpg" alt="Cybersecurity" class="poster-img">
+                <div class="poster-info">
+                    <h3>DEVOPS</h3>
+                    <p>Ready to automate your way to success? ⚙️♾️</p>
+                    <p>Join ZYRA for an exclusive webinar on all things DevOps!</p>
+                    <p>From continuous integration to seamless delivery, we’re breaking down the tech that powers the
+                        world’s biggest platforms.</p>
+                    <div class="event-details">
+                        <p>📅 Date: 24 Feb 2026</p>
+                        <p>🕗 Time: 8:00 PM</p>
+                        <p>🔹 Mode: Online</p>
+                        <p>🔗 <a href="https://forms.gle/3aGtMTEW8RaEZ4EZ8" target="_blank">Register Now</a></p>
+                    </div>
+                    <p>See you there! 💻🔥</p>
+                    <p class="organizer-text">Presented by ZYRA Technical Fest, organized by IEDC BMCE & IEEE SB BMCE.
+                    </p>
+                </div>
+            </div>
+            <div class="poster-card">
+                <img src="assets/webinar_devops.jpg" alt="DevOps" class="poster-img">
+                <div class="poster-info">
+                    <h3>IoT</h3>
+                    <p>Stop dreaming of a smart world, start building one! 📡🏙️</p>
+                    <p>Everything is becoming connected.</p>
+                    <p>Join our IoT Webinar to explore the ecosystem of sensors, data, and smart cities that are
+                        redefining our physical reality.</p>
+                    <div class="event-details">
+                        <p>📅 Date: 25 Feb 2026</p>
+                        <p>🕗 Time: 8:00 PM</p>
+                        <p>🔹 Mode: Online</p>
+                        <p>🔗 <a href="https://forms.gle/skRkCSLNEQ1dPdVS8" target="_blank">Register Now</a></p>
+                    </div>
+                    <p class="organizer-text">Presented by ZYRA Technical Fest, organized by IEDC BMCE & IEEE SB BMCE.
+                    </p>
+                </div>
+            </div>
+            <div class="poster-card">
+                <img src="assets/webinar_intelligent_systems.jpg" alt="Intelligent Systems" class="poster-img">
+                <div class="poster-info">
+                    <h3>CYBERSECURITY</h3>
+                    <p>Innovation Meets Technology—and Security! 🔐</p>
+                    <p>The next session of ZYRA is here, and we’re tackling one of the most exciting fields in tech
+                        Cybersecurity.</p>
+                    <p>Join us to learn how to stay one step ahead of the threats in the digital age.</p>
+                    <div class="event-details">
+                        <p>📅 Date: 26 Feb 2026</p>
+                        <p>🕗 Time: 8:00 PM</p>
+                        <p>🔹 Mode: Online</p>
+                        <p>🔗 <a href="https://forms.gle/uB5iQsibhhsNeeKb8" target="_blank">Register Now</a></p>
+                    </div>
+                    <p>Don't let your knowledge be the weak link! ⛓️💥</p>
+                    <p class="organizer-text">Presented by ZYRA Technical Fest, organized by IEDC BMCE & IEEE SB BMCE.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workshop Gallery Section -->
+    <div class="gallery-container hidden" id="workshop-gallery">
+        <div class="posters-grid">
+            <div class="poster-card">
+                <img src="assets/workshop_protosprint.jpg" alt="Protosprint" class="poster-img">
+                <div class="poster-info">
+                    <h3>PROTOSPRINT</h3>
+                    <p>Rapid prototyping workshop.</p>
+                </div>
+            </div>
+            <div class="poster-card">
+                <img src="assets/workshop_agentic.jpg" alt="Agentic AI" class="poster-img">
+                <div class="poster-info">
+                    <h3>AGENTIC AI</h3>
+                    <p>Building autonomous agents.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="sparksCanvas"></canvas>
+    <script src="script.js"></script>
+</body>
+
+</html>
