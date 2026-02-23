@@ -23,7 +23,7 @@
         }
 
         .event-btn {
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.5);
             border: 2px solid var(--neon-green);
             color: var(--neon-green);
             padding: 20px 40px;
@@ -87,7 +87,7 @@
             font-size: 1rem;
             border: 1px solid var(--neon-green);
             padding: 10px 20px;
-            background: black;
+            background: rgba(0, 0, 0, 0.5);
             z-index: 100;
         }
 
@@ -95,10 +95,23 @@
             background: var(--neon-green);
             color: black;
         }
+
+        /* Animation Delay for 4th button */
+        .event-btn:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        /* Animate Global Back Button in Menu */
+        .events-container .global-back-btn {
+            animation: fadeInUp 0.5s ease backwards;
+            animation-delay: 0.4s;
+        }
     </style>
 </head>
 
 <body>
+    <div id="custom-cursor"></div>
+    <canvas id="sparksCanvas"></canvas>
     <div class="scanlines"></div>
     <div class="grid-bg"></div>
     <div class="vignette"></div>
@@ -107,7 +120,7 @@
     <div class="fixed-nav-header">
         <div class="nav-buttons">
             <a href="index.html" class="nav-btn">HOME</a>
-            <button onclick="showEventsMenu()" class="nav-btn">BACK TO EVENTS</button>
+            <!-- Removed Back to Events Button -->
         </div>
         <h2 id="page-title" class="fixed-page-title">EVENTS</h2>
     </div>
@@ -118,7 +131,11 @@
         <button id="btn-webinar" class="event-btn">WEBINAR</button>
         <button id="btn-workshops" class="event-btn">WORKSHOPS</button>
         <button id="btn-tournaments" class="event-btn">TOURNAMENTS</button>
+        <a href="index.html" class="global-back-btn">BACK</a>
     </div>
+
+    <!-- Fixed Gallery Back Button -->
+    <button id="gallery-back-btn" class="global-back-btn hidden" onclick="showEventsMenu()">BACK</button>
 
     <!-- Webinar Gallery Section -->
     <div class="gallery-container hidden" id="webinar-gallery">

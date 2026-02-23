@@ -14,6 +14,8 @@
 </head>
 
 <body>
+    <div id="custom-cursor"></div>
+    <canvas id="sparksCanvas"></canvas>
     <div class="scanlines"></div>
     <div class="grid-bg"></div>
     <div class="vignette"></div>
@@ -29,38 +31,40 @@
             </div>
             <div class="tagline">INNOVATION MEETS TECHNOLOGY</div>
         </div>
+        <div class="scroll-indicator">
+            <span>SCROLL DOWN</span>
+            <div class="arrow"></div>
+        </div>
     </header>
 
     <main class="main-container">
-        <!-- SVG Pie Menu -->
-        <div class="circle-menu" id="circleMenu">
-            <svg viewBox="0 0 100 100" class="pie-chart">
-                <!-- Slice 1: E-Sports (Top Right) -->
-                <g class="slice-group" id="group-timeline" onclick="selectSlice('timeline')">
-                    <path d="M50 50 L50 2 A48 48 0 0 1 91.57 74 Z" class="slice-path"></path>
-                    <text x="65" y="40" class="slice-text">Timeline</text>
-                </g>
-
-                <!-- Slice 2: Events (Bottom) -->
-                <g class="slice-group" id="group-events" onclick="selectSlice('events')">
-                    <path d="M50 50 L91.57 74 A48 48 0 0 1 8.43 74 Z" class="slice-path"></path>
-                    <text x="50" y="80" class="slice-text" text-anchor="middle">Events</text>
-                </g>
-
-                <!-- Slice 3: Webinar (Top Left) -->
-                <g class="slice-group" id="group-aboutus" onclick="selectSlice('aboutus')">
-                    <path d="M50 50 L8.43 74 A48 48 0 0 1 50 2 Z" class="slice-path"></path>
-                    <text x="35" y="38" class="slice-text" text-anchor="end">
-                        <tspan x="38" dy="0">Event</tspan>
-                        <tspan x="38" dy="6">Overview</tspan>
-                    </text>
-                </g>
-            </svg>
-            </svg>
-            <!-- Outer Ring Layer -->
-            <div class="outer-ring"></div>
-            <button id="play-game-btn" class="central-btn">G</button>
+        <!-- New Vertical Button Navigation -->
+        <div class="home-nav-container">
+            <button class="home-nav-btn" onclick="selectSlice('timeline')">Timeline</button>
+            <button class="home-nav-btn" onclick="window.location.href='events.html'">Events</button>
+            <button class="home-nav-btn" onclick="selectSlice('aboutus')">Event Overview</button>
+            <button id="play-game-btn" class="home-nav-btn"
+                style="width: auto; padding: 10px 30px; margin-top: 20px;">MINI GAME</button>
         </div>
+
+        <!-- Partners Section -->
+        <section class="partners-section">
+            <div class="partners-translucent-box">
+                <h2 class="partners-title">OUR TECHNICAL PARTNERS</h2>
+                <div class="partners-grid">
+                    <div class="glossy-box">
+                        <div class="glossy-content">
+                            <span class="partner-name">PARTNER 1</span>
+                        </div>
+                    </div>
+                    <div class="glossy-box">
+                        <div class="glossy-content">
+                            <span class="partner-name">PARTNER 2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- Proxy Overlay for Animation -->
         <div id="morph-overlay" class="morph-overlay">
@@ -68,12 +72,141 @@
         </div>
 
         <div id="content-display" class="content-display">
-            <div id="content-timeline" class="content-section">
-                <ul>
-                    <li>E-Football</li>
-                    <li>BGMI / FreeFire</li>
-                    <li>Mini Militia</li>
-                </ul>
+            <div id="content-timeline" class="content-section timeline-section">
+                <h2 class="timeline-title">ZYRA — Official Timeline</h2>
+
+                <div class="timeline-day-group">
+                    <h3 class="day-label">22 February</h3>
+                    <div class="timeline-day-block">
+                        <div class="timeline-entry">
+                            <span class="event-time">8:00 PM</span>
+                            <div class="entry-details">
+                                <h4 class="event-name">n8n Webinar</h4>
+                                <p class="event-desc">An introduction to workflow automation and system integration
+                                    using n8n.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-day-group">
+                    <h3 class="day-label">23 February</h3>
+                    <div class="timeline-day-block">
+                        <div class="timeline-entry">
+                            <span class="event-time">8:00 PM</span>
+                            <div class="entry-details">
+                                <h4 class="event-name">Intelligent Systems Webinar</h4>
+                                <p class="event-desc">Exploring AI-driven systems, machine intelligence, and
+                                    computational innovation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-day-group">
+                    <h3 class="day-label">24 February</h3>
+                    <div class="timeline-day-block">
+                        <div class="timeline-entry">
+                            <span class="event-time">8:00 PM</span>
+                            <div class="entry-details">
+                                <h4 class="event-name">DevOps Webinar</h4>
+                                <p class="event-desc">Modern DevOps practices, CI/CD pipelines, and deployment
+                                    strategies.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-day-group">
+                    <h3 class="day-label">25 February</h3>
+                    <div class="timeline-day-block">
+                        <div class="timeline-entry">
+                            <span class="event-time">8:00 PM</span>
+                            <div class="entry-details">
+                                <h4 class="event-name">IoT Webinar</h4>
+                                <p class="event-desc">Insights into connected ecosystems, IoT architecture, and
+                                    real-world implementations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-day-group">
+                    <h3 class="day-label">26 February</h3>
+                    <div class="timeline-day-block">
+                        <div class="timeline-entry">
+                            <span class="event-time">9:30 AM</span>
+                            <div class="entry-details">
+                                <h4 class="event-name">E-Sports Tournaments Begin</h4>
+                                <ul class="event-sub-list">
+                                    <li>E-Football Tournament</li>
+                                    <li>Mini Militia Tournament</li>
+                                    <li>Free Fire Tournament</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-entry">
+                            <span class="event-time">10:00 AM</span>
+                            <div class="entry-details">
+                                <h4 class="event-name">ProtoSprint</h4>
+                                <p class="event-desc">AI Prototyping Workshop focused on rapid development and
+                                    experimentation.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-entry">
+                            <span class="event-time">10:30 AM</span>
+                            <div class="entry-details">
+                                <h4 class="event-name">Agentic AI Workshop</h4>
+                                <p class="event-desc">Hands-on session on agent-based AI systems and intelligent
+                                    automation frameworks.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-entry">
+                            <span class="event-time">1:30 PM</span>
+                            <div class="entry-details">
+                                <h4 class="event-name">Cybersecurity Workshop</h4>
+                                <p class="event-desc">Practical training on modern cybersecurity techniques and defense
+                                    strategies.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-entry">
+                            <span class="event-time">8:00 PM</span>
+                            <div class="entry-details">
+                                <h4 class="event-name">Cybersecurity Webinar</h4>
+                                <p class="event-desc">A deep-dive session into cybersecurity concepts and industry
+                                    practices.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-day-group">
+                    <h3 class="day-label">27 February</h3>
+                    <div class="timeline-day-block highlight">
+                        <div class="timeline-entry">
+                            <span class="event-time">2:30 PM</span>
+                            <div class="entry-details">
+                                <h4 class="event-name">Industrial Innovation Hackathon Begins</h4>
+                                <p class="event-desc">Teams commence the flagship hackathon challenge focused on
+                                    real-world industry-driven problem solving.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-day-group">
+                    <h3 class="day-label">28 February</h3>
+                    <div class="timeline-day-block highlight">
+                        <div class="timeline-entry">
+                            <span class="event-time">9:30 AM</span>
+                            <div class="entry-details">
+                                <h4 class="event-name">Hackathon Evaluation & Closing</h4>
+                                <p class="event-desc">Project presentations, evaluation by judges, and official
+                                    conclusion of the Industrial Innovation Hackathon.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div id="content-events" class="content-section">
@@ -145,7 +278,7 @@
                         <iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0"
                             marginwidth="0"
                             src="https://maps.google.com/maps?q=Baselios+Mathews+II+College+of+Engineering,Sasthamcotta&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                            style="filter: grayscale(100%) invert(92%) contrast(83%); border: 0;">
+                            style="filter: invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%); border: 0;">
                         </iframe>
                     </div>
                 </div>
@@ -153,10 +286,10 @@
                 <div class="section-block contact-section">
                     <h3>CONTACT</h3>
                     <ul class="contact-list">
-                        <li>Ivin: <span>+91 XXXXX XXXXX</span></li>
-                        <li>Abhimanyu: <span>+91 XXXXX XXXXX</span></li>
-                        <li>Vaishnavi: <span>+91 XXXXX XXXXX</span></li>
-                        <li>Sreyas: <span>+91 XXXXX XXXXX</span></li>
+                        <li>Ivin:<br><span>+91 62389 87163</span></li>
+                        <li>Abhimanyu:<br><span>+91 87147 12238</span></li>
+                        <li>Vaishnavi:<br><span>+91 70122 40007</span></li>
+                        <li>Sreyas:<br><span>+91 7593 933 552</span></li>
                     </ul>
                 </div>
             </div>
@@ -169,11 +302,9 @@
                 </ul>
             </div>
 
-            <button id="back-btn" onclick="resetMenu()">← Back</button>
+            <button id="back-btn" class="global-back-btn" onclick="resetMenu()">BACK</button>
         </div>
     </main>
-
-    <canvas id="sparksCanvas"></canvas>
 
     <!-- Game Overlay -->
     <div id="game-overlay" class="hidden">
