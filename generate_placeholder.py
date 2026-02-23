@@ -33,7 +33,7 @@ def create_placeholder():
     if not os.path.exists(output_dir):
         os.makedirs(output_dir)
         
-    output_path = os.path.join(output_dir, "poster_collage.jpg")
+    output_path = os.path.join(output_dir, "agentic_ai_final.jpg")
     img.save(output_path)
     print(f"Created placeholder at {output_path}")
 

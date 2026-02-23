@@ -39,6 +39,34 @@
             position: relative;
             overflow: hidden;
             clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+
+            /* Animation */
+            animation: fadeInUp 0.5s ease backwards;
+        }
+
+        /* Staggered Animation Delays */
+        .event-btn:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .event-btn:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .event-btn:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .event-btn:hover {
@@ -46,6 +74,7 @@
             color: black;
             box-shadow: 0 0 30px var(--neon-green);
             transform: scale(1.05);
+            /* This might conflict with animation fill-mode if not careful, but hover happens after animation */
         }
 
         .back-link {
@@ -190,20 +219,125 @@
     </div>
 
     <!-- Workshop Gallery Section -->
+    <!-- Workshop Gallery Section -->
     <div class="gallery-container hidden" id="workshop-gallery">
         <div class="posters-grid">
             <div class="poster-card">
-                <img src="assets/workshop_protosprint.jpg" alt="Protosprint" class="poster-img">
+                <img src="assets/agenticai1.jpg" alt="Agentic AI" class="poster-img">
                 <div class="poster-info">
-                    <h3>PROTOSPRINT</h3>
-                    <p>Rapid prototyping workshop.</p>
+                    <h3>AGENTIC AI</h3>
+                    <p>Stop being the operator, start being the boss. 🎯🦾</p>
+                    <p>We are moving beyond basic AI interactions into the world of autonomous agents.</p>
+                    <p>Join the Agentic AI Workshop and discover how to build technology that doesn't just wait for
+                        instructions, but proactively completes tasks.</p>
+                    <div class="event-details">
+                        <p>📅 Date: 26 Feb 2026</p>
+                        <p>🕗 Time: 9:30 AM</p>
+                        <p>🔹 Mode: Offline</p>
+                        <p>🔗 <a href="https://forms.gle/XsYpJK6ctWx1BXZo7" target="_blank">Register Now</a></p>
+                    </div>
+                    <p class="organizer-text">Presented by ZYRA Technical Fest, organized by IEDC BMCE & IEEE SB BMCE.
+                    </p>
                 </div>
             </div>
             <div class="poster-card">
-                <img src="assets/workshop_agentic.jpg" alt="Agentic AI" class="poster-img">
+                <img src="assets/photosprint1.jpg" alt="Protosprint" class="poster-img">
                 <div class="poster-info">
-                    <h3>AGENTIC AI</h3>
-                    <p>Building autonomous agents.</p>
+                    <h3>PROTOSPRINT</h3>
+                    <p>Stop dreaming, start prototyping! 💡</p>
+                    <p>An idea is only as good as its execution. At PROTOSPRINT, we’re cutting through the noise and
+                        teaching you the art of Rapid Prototyping. Learn how to transform your sketches into functional
+                        models at lightning speed.</p>
+                    <div class="event-details">
+                        <p>📅 Date: 26 Feb 2026</p>
+                        <p>🕗 Time: 1:30 PM</p>
+                        <p>🔹 Mode: Offline</p>
+                        <p>🔗 <a href="https://forms.gle/TRfRW7sTQbLgBiVR7" target="_blank">Register Now</a></p>
+                    </div>
+                    <p class="organizer-text">Presented by ZYRA Technical Fest, organized by IEDC BMCE & IEEE SB BMCE.
+                    </p>
+                </div>
+            </div>
+            <div class="poster-card placeholder-card">
+                <div class="poster-placeholder-content">
+                    <h3>MORE WORKSHOPS</h3>
+                    <p>Stay tuned for updates!</p>
+                    <div class="event-details">
+                        <p>🔹 Coming soon...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tournament Gallery Section -->
+    <div class="gallery-container hidden" id="tournament-gallery">
+        <div class="posters-grid">
+            <div class="poster-card">
+                <img src="assets/freefire1.jpeg" alt="Free Fire Tournament" class="poster-img">
+                <div class="poster-info">
+                    <h3>FREE FIRE</h3>
+                    <p>Ready for the Booyah? 🏆</p>
+                    <p>Gear up for the most intense Free Fire Battle Royale at ZYRA. Whether you're a sniper specialist
+                        or a rusher, it’s time to show the campus who really owns the map. Squad up or go solo—just
+                        don't get caught in the zone!</p>
+                    <div class="event-details">
+                        <p>💰 Prize Pool: 2K</p>
+                        <p>🎟️ Reg Fee: Rs. 60</p>
+                        <p>📅 Date: 26 Feb 2026</p>
+                        <p>🔹 Mode: Offline</p>
+                        <p>🔗 <a href="https://forms.gle/J7dzyvMr9Fqwa8mr7" target="_blank">Register Now</a></p>
+                    </div>
+                    <p class="organizer-text">Presented by ZYRA Technical Fest, organized by IEDC BMCE & IEEE SB BMCE.
+                    </p>
+                </div>
+            </div>
+            <div class="poster-card">
+                <img src="assets/efootball1.jpg" alt="eFootball Tournament" class="poster-img">
+                <div class="poster-info">
+                    <h3>eFOOTBALL</h3>
+                    <p>Bring the Beautiful Game to the Screen! ⚽</p>
+                    <p>Think you have the tactical genius of Pep and the skills of Messi? Prove it on the virtual pitch.
+                        From stunning free-kicks to clinical finishes, the ZYRA eFootball Tournament is where legends
+                        are made.</p>
+                    <div class="event-details">
+                        <p>💰 Prize Pool: 2K</p>
+                        <p>🎟️ Reg Fee: Rs. 50</p>
+                        <p>📅 Date: 26 Feb 2026</p>
+                        <p>🔹 Mode: Offline</p>
+                        <p>🔗 <a href="https://forms.gle/fZN53eWrr17RDUEXA" target="_blank">Register Now</a></p>
+                    </div>
+                    <p class="organizer-text">Presented by ZYRA Technical Fest, organized by IEDC BMCE & IEEE SB BMCE.
+                    </p>
+                </div>
+            </div>
+            <div class="poster-card">
+                <img src="assets/minimil1.jpg" alt="Mini Militia Tournament" class="poster-img">
+                <div class="poster-info">
+                    <h3>MINI MILITIA</h3>
+                    <p>The OG of mobile gaming is BACK! 💣</p>
+                    <p>Before the era of massive battle royales, there was Doodle Army. Now, ZYRA brings back the
+                        adrenaline with an electrifying Mini Militia Tournament at BMCE.</p>
+                    <p>Strap on your jetpacks, load your Uzis, and prove your skills are still sharp in this ultimate
+                        clash of classic chaos!</p>
+                    <div class="event-details">
+                        <p>💰 Prize Pool: 2K</p>
+                        <p>🎟️ Reg Fee: Rs. 60</p>
+                        <p>📅 Date: 26 Feb 2026</p>
+                        <p>🔹 Mode: Offline</p>
+                        <p>🔗 <a href="https://forms.gle/FFHoUqgBat45hbNW7" target="_blank">Register Now</a></p>
+                    </div>
+                    <p class="organizer-text">Presented by ZYRA Technical Fest, organized by IEDC BMCE & IEEE SB BMCE.
+                    </p>
+                </div>
+            </div>
+            <div class="poster-card placeholder-card">
+                <div class="poster-placeholder-content">
+                    <h3>MORE TOURNAMENTS</h3>
+                    <p>Stay tuned for updates!</p>
+                    <div class="event-details">
+                        <p>🔹 Coming soon...</p>
+                    </div>
                 </div>
             </div>
         </div>

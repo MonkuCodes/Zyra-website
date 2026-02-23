@@ -34,9 +34,14 @@ function selectSlice(id) {
     }, 50);
 
     // 4. Show Content (Delayed)
+    // 4. Show Content (Delayed)
     document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
-    document.getElementById(`content-${id}`).classList.add('active');
-    display.classList.add('visible');
+
+    // Force Reflow / Small Delay to restart animation
+    setTimeout(() => {
+        document.getElementById(`content-${id}`).classList.add('active');
+        display.classList.add('visible');
+    }, 50);
 }
 
 function resetMenu() {
@@ -555,6 +560,21 @@ if (btnWorkshops && eventsMenu && workshopGallery) { // Add Logic for Workshops
     });
 }
 
+const btnTournaments = document.getElementById('btn-tournaments');
+const tournamentGallery = document.getElementById('tournament-gallery');
+
+if (btnTournaments && eventsMenu && tournamentGallery) {
+    btnTournaments.addEventListener('click', () => {
+        eventsMenu.classList.add('hidden');
+        if (pageTitle) pageTitle.innerText = "TOURNAMENTS";
+        setTimeout(() => {
+            tournamentGallery.classList.remove('hidden');
+            void tournamentGallery.offsetWidth;
+            tournamentGallery.classList.add('active');
+        }, 500);
+    });
+}
+
 window.showEventsMenu = function () {
     const eventsMenu = document.getElementById('events-menu');
     const webinarGallery = document.getElementById('webinar-gallery');
@@ -570,6 +590,12 @@ window.showEventsMenu = function () {
         if (workshopGallery) {
             workshopGallery.classList.remove('active');
             setTimeout(() => workshopGallery.classList.add('hidden'), 500);
+        }
+
+        const tournamentGallery = document.getElementById('tournament-gallery');
+        if (tournamentGallery) {
+            tournamentGallery.classList.remove('active');
+            setTimeout(() => tournamentGallery.classList.add('hidden'), 500);
         }
 
         // Show Menu
